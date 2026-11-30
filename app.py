@@ -333,6 +333,215 @@ def extract_decision_tree_rules(dt_model, X_input: pd.DataFrame) -> dict:
     }
 
 
+def create_decision_tree_diagram(dt_model, X_input: pd.DataFrame) -> go.Figure:
+    """
+    Gera um diagrama interativo em Plotly da Árvore de Decisão completa (max_depth=4),
+    destacando em cor forte exatamente o caminho percorrido pelo avaliado atual.
+    """
+    tree = dt_model.tree_
+    node_indicator = dt_model.decision_path(X_input[FEATURE_ORDER])
+    active_path = [
+        int(n)
+        for n in node_indicator.indices[
+            node_indicator.indptr[0] : node_indicator.indptr[1]
+        ]
+    ]
+    active_set = set(active_path)
+    active_leaf = active_path[-1]
+    active_edges = {
+        (active_path[i], active_path[i + 1]) for i in range(len(active_path) - 1)
+    }
+
+    # Posicionamento hierárquico sem sobreposição (folhas espaçadas uniformemente)
+    positions: dict[int, tuple[float, float]] = {}
+    leaf_counter = [0]
+
+    def assign_positions(node_id: int, depth: int) -> float:
+        left = int(tree.children_left[node_id])
+        right = int(tree.children_right[node_id])
+        if left == right:  # Nó folha
+            x_pos = float(leaf_counter[0])
+            leaf_counter[0] += 1
+        else:
+            x_left = assign_positions(left, depth + 1)
+            x_right = assign_positions(right, depth + 1)
+            x_pos = (x_left + x_right) / 2.0
+        positions[node_id] = (x_pos, -float(depth))
+        return x_pos
+
+    assign_positions(0, 0)
+
+    fig = go.Figure()
+
+    # 1. Arestas inativas (cinza suave) e ativas (azul destaque)
+    inactive_x, inactive_y = [], []
+    active_x, active_y = [], []
+
+    for node_id in positions:
+        left = int(tree.children_left[node_id])
+        right = int(tree.children_right[node_id])
+        if left == right:
+            continue
+        x0, y0 = positions[node_id]
+        for child_id, edge_label in [(left, "Sim (≤)"), (right, "Não (>)")]:
+            x1, y1 = positions[child_id]
+            is_active = (node_id, child_id) in active_edges
+            if is_active:
+                active_x.extend([x0, x1, None])
+                active_y.extend([y0, y1, None])
+                # Rótulo da decisão no meio da aresta ativa
+                fig.add_annotation(
+                    x=(x0 + x1) / 2.0,
+                    y=(y0 + y1) / 2.0 + 0.08,
+                    text=f"<b>{edge_label}</b>",
+                    showarrow=False,
+                    font=dict(size=10, color="#1d4ed8"),
+                    bgcolor="rgba(255,255,255,0.92)",
+                    borderpad=2,
+                )
+            else:
+                inactive_x.extend([x0, x1, None])
+                inactive_y.extend([y0, y1, None])
+
+    fig.add_trace(
+        go.Scatter(
+            x=inactive_x,
+            y=inactive_y,
+            mode="lines",
+            line=dict(color="#cbd5e1", width=1.6),
+            hoverinfo="none",
+            showlegend=False,
+        )
+    )
+    fig.add_trace(
+        go.Scatter(
+            x=active_x,
+            y=active_y,
+            mode="lines",
+            line=dict(color="#2563eb", width=4.0),
+            hoverinfo="none",
+            showlegend=False,
+        )
+    )
+
+    # 2. Nós (caixas legíveis + pontos invisíveis para tooltip detalhado)
+    hover_x, hover_y, hover_texts = [], [], []
+    for node_id, (x, y) in positions.items():
+        left = int(tree.children_left[node_id])
+        right = int(tree.children_right[node_id])
+        is_leaf = left == right
+        is_active = node_id in active_set
+
+        total_samples = int(tree.n_node_samples[node_id])
+        raw_counts = tree.value[node_id][0]
+        if np.isclose(raw_counts.sum(), 1.0):
+            n_saud = int(round(float(raw_counts[0]) * total_samples))
+            n_elev = int(round(float(raw_counts[1]) * total_samples))
+            prob_elev = float(raw_counts[1])
+        else:
+            n_saud = int(round(float(raw_counts[0])))
+            n_elev = int(round(float(raw_counts[1])))
+            prob_elev = float(n_elev / max(n_saud + n_elev, 1))
+
+        pred_is_elev = prob_elev >= 0.5
+        pred_short = "Gord. Elevada" if pred_is_elev else "Saudável"
+
+        if is_leaf:
+            box_text = (
+                f"<b>{'★ ' if node_id == active_leaf else ''}{pred_short}</b><br>"
+                f"{prob_elev * 100:.0f}% (n={total_samples})"
+            )
+            hover_msg = (
+                f"<b>Nó Folha #{node_id}</b>{' (Caminho do avaliado)' if is_active else ''}<br>"
+                f"Classificação: <b>{LABEL_ELEVADA if pred_is_elev else LABEL_SAUDAVEL}</b><br>"
+                f"Amostras no treino: {total_samples} ({n_saud} Saudáveis | {n_elev} Gord. Elevada)<br>"
+                f"Prob. Gordura Elevada: {prob_elev * 100:.1f}%<br>"
+                f"Impureza Gini: {tree.impurity[node_id]:.3f}"
+            )
+            if node_id == active_leaf:
+                bg = "#ffedd5" if pred_is_elev else "#dcfce7"
+                bd = "#ea580c" if pred_is_elev else "#16a34a"
+                fg = "#9a3412" if pred_is_elev else "#166534"
+                bw = 2.6
+            else:
+                bg = "#fff7ed" if pred_is_elev else "#f0fdf4"
+                bd = "#cbd5e1"
+                fg = "#64748b"
+                bw = 1.0
+        else:
+            feat_col = FEATURE_ORDER[int(tree.feature[node_id])]
+            info = FEATURE_META[feat_col]
+            thr = float(tree.threshold[node_id])
+            unit_str = f" {info['unit']}" if info["unit"] else ""
+            box_text = f"<b>{info['short']}</b><br>≤ {thr:.1f}{unit_str}"
+            hover_msg = (
+                f"<b>Nó Interno #{node_id}</b>{' (Caminho do avaliado)' if is_active else ''}<br>"
+                f"Regra: <b>{info['short']} ≤ {thr:.1f}{unit_str}</b><br>"
+                f"Amostras: {total_samples} ({n_saud} Saudáveis | {n_elev} Gord. Elevada)<br>"
+                f"Impureza Gini: {tree.impurity[node_id]:.3f}"
+            )
+            if is_active:
+                bg = "#eff6ff"
+                bd = "#2563eb"
+                fg = "#1e3a8a"
+                bw = 2.4
+            else:
+                bg = "#f8fafc"
+                bd = "#cbd5e1"
+                fg = "#64748b"
+                bw = 1.0
+
+        fig.add_annotation(
+            x=x,
+            y=y,
+            text=box_text,
+            showarrow=False,
+            font=dict(size=9.5 if is_active else 8.5, color=fg),
+            bgcolor=bg,
+            bordercolor=bd,
+            borderwidth=bw,
+            borderpad=5,
+            align="center",
+        )
+        hover_x.append(x)
+        hover_y.append(y)
+        hover_texts.append(hover_msg)
+
+    fig.add_trace(
+        go.Scatter(
+            x=hover_x,
+            y=hover_y,
+            mode="markers",
+            marker=dict(size=24, opacity=0),
+            hovertext=hover_texts,
+            hoverinfo="text",
+            showlegend=False,
+        )
+    )
+
+    xs = [p[0] for p in positions.values()]
+    ys = [p[1] for p in positions.values()]
+    fig.update_layout(
+        title="Árvore de Decisão Completa (max_depth=4) — Caminho Percorrido em Destaque",
+        xaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False,
+            range=[min(xs) - 0.8, max(xs) + 0.8],
+        ),
+        yaxis=dict(
+            showgrid=False,
+            zeroline=False,
+            showticklabels=False,
+            range=[min(ys) - 0.55, max(ys) + 0.55],
+        ),
+        height=490,
+        margin=dict(l=10, r=10, t=50, b=10),
+        plot_bgcolor="white",
+    )
+    return fig
+
+
 def extract_logistic_contributions(lr_model, X_input: pd.DataFrame) -> dict:
     """
     Calcula a contribuição individual exata de cada medida corporal no espaço de log-odds:
@@ -889,6 +1098,17 @@ def main() -> None:
                     f"**{exp['leaf_elevada']} Gordura Elevada** → probabilidade empírica = "
                     f"**{exp['leaf_prob_elevada'] * 100:.1f}%**)."
                 )
+
+                with st.expander("🌳 Ver Árvore de Decisão Visual (caminho do avaliado destacado)"):
+                    X_tree_view = pd.DataFrame([res["inputs"]], columns=FEATURE_ORDER)
+                    fig_tree = create_decision_tree_diagram(dt_model, X_tree_view)
+                    st.plotly_chart(fig_tree, use_container_width=True)
+                    st.caption(
+                        "Dica: passe o mouse sobre qualquer nó da árvore para inspecionar "
+                        "a regra completa, contagem de amostras e índice Gini. "
+                        "As bordas e linhas em destaque mostram exatamente o caminho percorrido "
+                        "por este avaliado até o nó folha final (★)."
+                    )
             else:
                 exp = res["explanation"]
                 df_contrib = exp["df"]

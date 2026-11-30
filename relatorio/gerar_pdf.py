@@ -491,48 +491,57 @@ def build_pdf() -> None:
     story.append(PageBreak())
     story.append(
         make_print_block(
+            "print3b_arvore.png",
+            "Figura 4: Visualização gráfica completa da Árvore de Decisão (max_depth=4) destacando em azul o caminho percorrido pelo Caso 12 até o nó folha (★).",
+            "Diagrama visual da Árvore de Decisão.",
+            styles,
+            max_h_cm=6.8,
+        )
+    )
+    story.append(
+        make_print_block(
             "print4.png",
-            "Figura 4: Resultado da avaliação pela Regressão Logística para o mesmo avaliado (Caso 12) — Gauge Chart em 89,9%.",
+            "Figura 5: Resultado da avaliação pela Regressão Logística para o mesmo avaliado (Caso 12) — Gauge Chart em 89,9%.",
             "Resultado Regressão Logística.",
+            styles,
+            max_h_cm=7.0,
+        )
+    )
+    story.append(
+        make_print_block(
+            "print5.png",
+            "Figura 6: Explicabilidade da Regressão Logística (contribuição de cada medida corporal) e registro manual do gabarito real.",
+            "Contribuições da Regressão Logística e botão Registrar Teste.",
+            styles,
+            max_h_cm=7.0,
+        )
+    )
+    story.append(PageBreak())
+    story.append(
+        make_print_block(
+            "print6.png",
+            "Figura 7: Aba Registro de Experimentos (Testes Manuais) — progresso 24/24 (100%) e tabela comparativa de métricas.",
+            "Topo da aba Registro de Experimentos.",
+            styles,
+            max_h_cm=6.2,
+        )
+    )
+    story.append(
+        make_print_block(
+            "print7.png",
+            "Figura 8: Matrizes de Confusão lado a lado (VP, FP, VN, FN), gráfico comparativo e análise automática gerados na interface.",
+            "Matrizes de Confusão e gráfico comparativo.",
             styles,
             max_h_cm=7.2,
         )
     )
     story.append(
         make_print_block(
-            "print5.png",
-            "Figura 5: Explicabilidade da Regressão Logística (contribuição de cada medida corporal) e registro manual do gabarito real.",
-            "Contribuições da Regressão Logística e botão Registrar Teste.",
-            styles,
-            max_h_cm=7.4,
-        )
-    )
-    story.append(
-        make_print_block(
-            "print6.png",
-            "Figura 6: Aba Registro de Experimentos (Testes Manuais) — progresso 24/24 (100%) e tabela comparativa de métricas.",
-            "Topo da aba Registro de Experimentos.",
-            styles,
-            max_h_cm=6.5,
-        )
-    )
-    story.append(PageBreak())
-    story.append(
-        make_print_block(
-            "print7.png",
-            "Figura 7: Matrizes de Confusão lado a lado (VP, FP, VN, FN), gráfico comparativo e análise automática gerados na interface.",
-            "Matrizes de Confusão e gráfico comparativo.",
-            styles,
-            max_h_cm=7.6,
-        )
-    )
-    story.append(
-        make_print_block(
             "print8.png",
-            "Figura 8: Histórico detalhado dos testes manuais registrados na sessão e botão de exportação da tabela final em CSV.",
+            "Figura 9: Histórico detalhado dos testes manuais registrados na sessão e botão de exportação da tabela final em CSV.",
             "Histórico dos testes e exportação CSV.",
             styles,
-            max_h_cm=6.8,
+            max_h_cm=6.4,
         )
     )
 

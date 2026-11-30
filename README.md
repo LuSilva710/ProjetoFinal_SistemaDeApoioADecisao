@@ -14,9 +14,10 @@ O sistema realiza a **triagem do percentual de gordura corporal utilizando apena
 ### 1. Formulário Manual e Escolha Explícita do Método
 ![Formulário manual das 6 medidas corporais](relatorio/prints/print1.png)
 
-### 2. Resultado e Explicabilidade — Árvore de Decisão (`SE ... ENTÃO ...`)
+### 2. Resultado e Explicabilidade — Árvore de Decisão (`SE ... ENTÃO ...` + Árvore Visual)
 ![Resultado da Árvore de Decisão com Gauge Chart](relatorio/prints/print2.png)
 ![Regras exatas percorridas pela Árvore de Decisão](relatorio/prints/print3.png)
+![Visualização gráfica da Árvore de Decisão com caminho destacado](relatorio/prints/print3b_arvore.png)
 
 ### 3. Explicabilidade — Regressão Logística e Registro Manual
 ![Contribuição das variáveis na Regressão Logística](relatorio/prints/print5.png)
