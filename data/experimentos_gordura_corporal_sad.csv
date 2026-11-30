@@ -1,0 +1,25 @@
+ID,Horário,Caso,Método,Predição,Prob. Gordura Elevada (%),Gabarito Real,Resultado,Idade,Peso (kg),Altura (cm),Pescoço (cm),Abdômen (cm),Quadril (cm)
+1,11:29:14,Caso 01,Árvore de Decisão,Percentual Saudável,50.0,Gordura Elevada / Atenção,FN,30,93.1,181.0,39.4,101.8,108.6
+2,11:29:30,Caso 01,Regressão Logística,Gordura Elevada / Atenção,87.67,Gordura Elevada / Atenção,VP,30,93.1,181.0,39.4,101.8,108.6
+3,11:30:21,Caso 02,Árvore de Decisão,Gordura Elevada / Atenção,100.0,Gordura Elevada / Atenção,VP,50,71.2,169.5,37.8,89.4,92.3
+4,11:30:35,Caso 02,Regressão Logística,Percentual Saudável,39.22,Gordura Elevada / Atenção,FN,50,71.2,169.5,37.8,89.4,92.3
+5,11:31:37,Caso 03,Árvore de Decisão,Percentual Saudável,5.0,Percentual Saudável,VN,29,72.7,181.0,37.3,84.5,100.6
+6,11:31:50,Caso 03,Regressão Logística,Percentual Saudável,10.87,Percentual Saudável,VN,29,72.7,181.0,37.3,84.5,100.6
+7,11:33:22,Caso 04,Árvore de Decisão,Gordura Elevada / Atenção,83.33,Gordura Elevada / Atenção,VP,54,87.7,178.4,38.0,102.4,99.4
+8,11:33:38,Caso 04,Regressão Logística,Gordura Elevada / Atenção,92.3,Gordura Elevada / Atenção,VP,54,87.7,178.4,38.0,102.4,99.4
+9,11:35:21,Caso 05,Árvore de Decisão,Gordura Elevada / Atenção,83.33,Percentual Saudável,FP,35,98.4,187.3,40.5,95.1,104.5
+10,11:35:53,Caso 05,Regressão Logística,Percentual Saudável,28.95,Percentual Saudável,VN,35,98.4,187.3,40.5,95.1,104.5
+11,11:36:57,Caso 06,Árvore de Decisão,Percentual Saudável,0.0,Percentual Saudável,VN,22,78.6,183.5,38.5,83.0,98.7
+12,11:37:07,Caso 06,Regressão Logística,Percentual Saudável,3.33,Percentual Saudável,VN,22,78.6,183.5,38.5,83.0,98.7
+13,11:38:36,Caso 07,Árvore de Decisão,Percentual Saudável,0.0,Percentual Saudável,VN,49,63.7,172.7,35.8,79.4,89.0
+14,11:38:47,Caso 07,Regressão Logística,Percentual Saudável,5.74,Percentual Saudável,VN,49,63.7,172.7,35.8,79.4,89.0
+15,11:39:25,Caso 08,Árvore de Decisão,Gordura Elevada / Atenção,83.33,Gordura Elevada / Atenção,VP,67,74.3,172.1,38.4,95.8,97.1
+16,11:39:39,Caso 08,Regressão Logística,Gordura Elevada / Atenção,79.78,Gordura Elevada / Atenção,VP,67,74.3,172.1,38.4,95.8,97.1
+17,11:40:34,Caso 09,Árvore de Decisão,Percentual Saudável,0.0,Percentual Saudável,VN,32,67.5,177.8,35.5,80.0,93.4
+18,11:40:45,Caso 09,Regressão Logística,Percentual Saudável,5.21,Percentual Saudável,VN,32,67.5,177.8,35.5,80.0,93.4
+19,11:41:24,Caso 10,Árvore de Decisão,Gordura Elevada / Atenção,83.33,Gordura Elevada / Atenção,VP,49,89.2,187.3,40.7,95.5,101.6
+20,11:41:47,Caso 10,Regressão Logística,Percentual Saudável,34.02,Gordura Elevada / Atenção,FN,49,89.2,187.3,40.7,95.5,101.6
+21,11:42:31,Caso 11,Árvore de Decisão,Percentual Saudável,0.0,Percentual Saudável,VN,23,72.5,183.5,35.5,77.1,93.9
+22,11:42:39,Caso 11,Regressão Logística,Percentual Saudável,1.4,Percentual Saudável,VN,23,72.5,183.5,35.5,77.1,93.9
+23,11:43:13,Caso 12,Árvore de Decisão,Gordura Elevada / Atenção,83.33,Gordura Elevada / Atenção,VP,40,91.7,177.8,38.5,100.9,106.2
+24,11:43:25,Caso 12,Regressão Logística,Gordura Elevada / Atenção,89.93,Gordura Elevada / Atenção,VP,40,91.7,177.8,38.5,100.9,106.2

@@ -1,0 +1,96 @@
+{
+  "dataset_name": "Body Fat Prediction Dataset (Penrose et al. / Johnson — Kaggle)",
+  "dataset_url": "https://www.kaggle.com/datasets/fedesoriano/body-fat-prediction-dataset",
+  "cleaning_report": {
+    "raw_rows": 252,
+    "clean_rows": 248,
+    "duplicates_removed": 0,
+    "missing_values_imputed": 0,
+    "outliers_removed": 4,
+    "outlier_breakdown": {
+      "bodyfat_invalido": 2,
+      "altura_invalida": 1,
+      "peso_extremo": 1
+    }
+  },
+  "bodyfat_threshold": 20.0,
+  "train_samples": 198,
+  "test_samples": 50,
+  "class_distribution": {
+    "percentual_saudavel_0": 130,
+    "gordura_elevada_1": 118
+  },
+  "feature_columns": [
+    "Age",
+    "Weight_kg",
+    "Height_cm",
+    "Neck",
+    "Abdomen",
+    "Hip"
+  ],
+  "class_labels": {
+    "0": "Percentual Saudável",
+    "1": "Gordura Elevada / Atenção"
+  },
+  "feature_stats": {
+    "Age": {
+      "min": 23.0,
+      "max": 81.0,
+      "mean": 45.4,
+      "median": 44.0
+    },
+    "Weight_kg": {
+      "min": 56.7,
+      "max": 119.2,
+      "mean": 81.0,
+      "median": 79.8
+    },
+    "Height_cm": {
+      "min": 162.6,
+      "max": 197.5,
+      "mean": 178.5,
+      "median": 177.8
+    },
+    "Neck": {
+      "min": 31.1,
+      "max": 43.2,
+      "mean": 38.0,
+      "median": 38.0
+    },
+    "Abdomen": {
+      "min": 70.4,
+      "max": 126.2,
+      "mean": 92.5,
+      "median": 90.9
+    },
+    "Hip": {
+      "min": 85.3,
+      "max": 125.6,
+      "mean": 99.7,
+      "median": 99.2
+    }
+  },
+  "random_state": 42,
+  "test_metrics": {
+    "Árvore de Decisão": {
+      "accuracy": 0.74,
+      "precision": 0.7619,
+      "recall": 0.6667,
+      "f1_score": 0.7111,
+      "vp": 16,
+      "fp": 5,
+      "vn": 21,
+      "fn": 8
+    },
+    "Regressão Logística": {
+      "accuracy": 0.78,
+      "precision": 0.8421,
+      "recall": 0.6667,
+      "f1_score": 0.7442,
+      "vp": 16,
+      "fp": 3,
+      "vn": 23,
+      "fn": 8
+    }
+  }
+}

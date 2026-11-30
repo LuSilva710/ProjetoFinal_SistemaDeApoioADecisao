@@ -1,0 +1,13 @@
+Caso_ID,Age,Weight_kg,Height_cm,Neck,Abdomen,Hip,BodyFat_real_%,target,Gabarito
+Caso 01,30,93.1,181.0,39.4,101.8,108.6,21.2,1,Gordura Elevada / Atenção
+Caso 02,50,71.2,169.5,37.8,89.4,92.3,26.1,1,Gordura Elevada / Atenção
+Caso 03,29,72.7,181.0,37.3,84.5,100.6,5.7,0,Percentual Saudável
+Caso 04,54,87.7,178.4,38.0,102.4,99.4,30.7,1,Gordura Elevada / Atenção
+Caso 05,35,98.4,187.3,40.5,95.1,104.5,19.2,0,Percentual Saudável
+Caso 06,22,78.6,183.5,38.5,83.0,98.7,6.1,0,Percentual Saudável
+Caso 07,49,63.7,172.7,35.8,79.4,89.0,7.1,0,Percentual Saudável
+Caso 08,67,74.3,172.1,38.4,95.8,97.1,31.4,1,Gordura Elevada / Atenção
+Caso 09,32,67.5,177.8,35.5,80.0,93.4,17.7,0,Percentual Saudável
+Caso 10,49,89.2,187.3,40.7,95.5,101.6,22.3,1,Gordura Elevada / Atenção
+Caso 11,23,72.5,183.5,35.5,77.1,93.9,9.4,0,Percentual Saudável
+Caso 12,40,91.7,177.8,38.5,100.9,106.2,24.2,1,Gordura Elevada / Atenção

@@ -1,0 +1,30 @@
+# Ambientes virtuais Python
+.venv/
+venv/
+env/
+ENV/
+
+# Cache e bytecode Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Notebooks e arquivos temporários
+.ipynb_checkpoints/
+*.log
+*.tmp
+*.bak
+relatorio/*.html
+
+# Configurações locais de IDE e Streamlit
+.vscode/
+.idea/
+.streamlit/secrets.toml
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
