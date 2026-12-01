@@ -184,10 +184,24 @@ def load_artifacts():
     return dt_model, lr_model, metadata
 
 
+SAVED_EXPERIMENTS_PATH = ROOT_DIR / "data" / "experimentos_gordura_corporal_sad.csv"
+
+
+def load_saved_experiments() -> list[dict]:
+    """Carrega os testes manuais previamente salvos em CSV (se o arquivo existir)."""
+    if not SAVED_EXPERIMENTS_PATH.exists():
+        return []
+    try:
+        df_saved = pd.read_csv(SAVED_EXPERIMENTS_PATH)
+        return df_saved.to_dict(orient="records")
+    except Exception:  # noqa: BLE001
+        return []
+
+
 def init_session_state() -> None:
     """Inicializa variáveis persistentes da sessão Streamlit."""
     if "experimentos_bf" not in st.session_state:
-        st.session_state["experimentos_bf"] = []
+        st.session_state["experimentos_bf"] = load_saved_experiments()
     if "ultima_avaliacao_bf" not in st.session_state:
         st.session_state["ultima_avaliacao_bf"] = None
     if "contador_avaliacoes_bf" not in st.session_state:
@@ -1238,6 +1252,10 @@ def main() -> None:
                 "(consultando `data/casos_teste_manual.csv`), execute a avaliação para cada "
                 "método e clique em **Registrar Teste**."
             )
+            if SAVED_EXPERIMENTS_PATH.exists():
+                if st.button("📂 Recarregar Testes Manuais Salvos (CSV)", type="secondary"):
+                    st.session_state["experimentos_bf"] = load_saved_experiments()
+                    st.rerun()
         else:
             df_exp = pd.DataFrame(lista_exp)
             dt_m = compute_method_metrics(df_exp, METHOD_DT)
